@@ -12,5 +12,5 @@ const LINKS = {
 // Chat widget. Leave apiUrl empty for demo mode (canned reply, no backend needed).
 // Local backend: "http://localhost:8001/api/chat". Production: your deployed API URL.
 const CHAT_CONFIG = {
-  apiUrl: "http://localhost:8001/api/chat"
+  apiUrl: "https://my-portfolio-9o0n.onrender.com/api/chat",
 };
