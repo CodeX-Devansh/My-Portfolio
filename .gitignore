@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+.env
+*.log
+.venv/
+backend/venv/
+__pycache__/
+*.pyc
+backend/.env
+backend/data/*
+!backend/data/.gitkeep
+.pytest_cache/
+.qodo/

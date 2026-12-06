@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12161d">
+<meta name="description" content="Devansh Gupta, AI engineer building agentic workflows and RAG systems with LangGraph, LangChain and FastAPI.">
+<title>Devansh Gupta | AI Engineer</title>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/glass.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="Devansh Gupta, back to top"><span class="full">Devansh Gupta</span><span class="short" aria-hidden="true">DG</span></a>
+    <div class="bar-right">
+      <nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1 class="rise">I build AI agents that know when to <span class="underline">ask a human.</span></h1>
+        <p class="lede rise">I’m Devansh, a Digital Specialist Engineer at Infosys in Bangalore. I work on <b>agentic workflows, RAG pipelines and the Python backends</b> behind them.</p>
+        <div class="cta rise">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="mailto:devanshaeron9@gmail.com">Email me</a>
+          <span id="extra-links" class="hero-extra"></span>
+        </div>
+      </div>
+
+      <div class="graph-card rise">
+        <h2>Try the ticket-resolution agent</h2>
+        <p class="sub">A simplified run of my LangGraph helpdesk project. Choose how sure the model is.</p>
+        <div class="seg" id="seg" role="group" aria-label="Model confidence">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" data-conf="high" aria-pressed="false">High confidence</button>
+          <button type="button" data-conf="low" aria-pressed="false">Low confidence</button>
+        </div>
+        <svg class="graph" viewBox="0 0 360 400" role="img" aria-label="Flow: ticket, classify and prioritise, retrieve from ChromaDB, draft resolution, confidence check, then either auto-resolve or human review.">
+          <path id="e1" class="edge" d="M180 44V68"/><path id="e2" class="edge" d="M180 104V128"/>
+          <path id="e3" class="edge" d="M180 164V188"/><path id="e4" class="edge" d="M180 224V248"/>
+          <path id="e5h" class="edge" d="M180 284V300H95V340"/><path id="e5l" class="edge" d="M180 284V300H265V340"/>
+          <g class="node" id="n1"><rect x="100" y="8" width="160" height="36" rx="8"/><text x="180" y="26">New ticket</text></g>
+          <g class="node" id="n2"><rect x="100" y="68" width="160" height="36" rx="8"/><text x="180" y="86">Classify and prioritise</text></g>
+          <g class="node" id="n3"><rect x="100" y="128" width="160" height="36" rx="8"/><text x="180" y="146">Retrieve (ChromaDB)</text></g>
+          <g class="node" id="n4"><rect x="100" y="188" width="160" height="36" rx="8"/><text x="180" y="206">Draft resolution</text></g>
+          <g class="node" id="n5"><rect x="100" y="248" width="160" height="36" rx="8"/><text x="180" y="266" id="n5-label">Confidence check</text></g>
+          <g class="node ok" id="n6h"><rect x="20" y="340" width="150" height="36" rx="8"/><text x="95" y="358">Auto-resolve</text></g>
+          <g class="node warn" id="n6l"><rect x="190" y="340" width="150" height="36" rx="8"/><text x="265" y="358">Human review</text></g>
+        </svg>
+        <p id="result" aria-live="polite">Press a button to send a ticket through the graph.</p>
+      </div>
+    </div>
+  </main>
+
+  <section id="work" aria-labelledby="work-h">
+    <span class="eyebrow">01</span>
+    <h2 id="work-h">Work</h2>
+    <div class="role">
+      <div><h3>Digital Specialist Engineer, Infosys <span class="pill">Now</span></h3><p class="meta">Bangalore · Apr 2026 to now</p></div>
+      <ul>
+        <li>Build agentic workflows with LangChain and LangGraph: stateful graphs with conditional edges, tool calls and memory.</li>
+        <li>Ship multi-agent systems that combine external tools, retrieval pipelines and structured reasoning.</li>
+        <li>Develop RAG applications with embedding models, vector stores and prompt engineering for context-aware answers.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div><h3>Software Trainee, Subtlelabs</h3><p class="meta">Noida · Dec 2025 to Mar 2026</p></div>
+      <ul>
+        <li>Built a Django backend that simulates production-scale CMS and API workloads.</li>
+        <li>Wrote custom Django CMS plugins from scratch: models, admin configuration and rendering logic.</li>
+        <li>Developed REST APIs with Django REST Framework, using pagination, permissions and serializer best practices.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div><h3>Software Engineer Intern (AI/ML), Product Manager Accelerator</h3><p class="meta">Remote, Boston · Sept 2025 to Dec 2025</p></div>
+      <ul>
+        <li>Designed and deployed an AI school discovery platform over 16K+ records with Python, FastAPI and PostgreSQL.</li>
+        <li>Modelled a normalised PostgreSQL schema with versioned migrations and tuned queries for low-latency filtered search.</li>
+        <li>Built a RAG pipeline with LangChain and FAISS for survey-driven school recommendations.</li>
+        <li>Deployed the backend on Render with JWT authentication.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <span class="eyebrow">02</span>
+    <h2 id="proj-h">Projects</h2>
+    <div class="projects">
+      <article class="proj feature">
+        <h3>AI ticket resolution system</h3>
+        <p class="meta">Sept to Nov 2026</p>
+        <ul>
+          <li>An IT helpdesk agent that classifies tickets, sets priorities and drafts context-aware fixes from a ChromaDB knowledge base.</li>
+          <li>Confidence-based routing: high-confidence tickets resolve automatically. Low-confidence ones pause at LangGraph’s interrupt(), reach a Streamlit review screen, and resume once a reviewer approves or edits the fix.</li>
+        </ul>
+        <ul class="stack" aria-label="Tech stack"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>ChromaDB</li><li>MySQL</li><li>SQLite checkpointing</li><li>Streamlit</li></ul>
+        <span class="links" data-key="ticket"></span>
+      </article>
+      <article class="proj feature">
+        <h3>BrightPath</h3>
+        <p class="meta">AI-powered school discovery · Sept to Dec 2025</p>
+        <ul>
+          <li>A full-stack platform with geolocation search, advanced filters and real-time results.</li>
+          <li>One API layer unifies Google Maps, GreatSchools and custom datasets, tuned for speed and reliability.</li>
+        </ul>
+        <ul class="stack" aria-label="Tech stack"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>FAISS</li></ul>
+        <span class="links" data-key="brightpath"></span>
+      </article>
+    </div>
+    <h3 class="more-h">More projects</h3>
+    <div class="projects more">
+      <article class="proj small">
+        <img class="thumb" alt="WeatherScope app showing current conditions for Boston, a 24-hour temperature chart and a search history list" width="960" height="600" loading="lazy" decoding="async" src="assets/img/weather-app.webp">
+        <h3>Weather web app</h3>
+        <p>A real-time weather app with location search, a 5-day forecast, a 24-hour temperature chart, and an editable search history you can export as JSON or CSV.</p>
+        <ul class="stack" aria-label="Tech stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
+        <span class="links" data-key="weather"></span>
+      </article>
+      <article class="proj small">
+        <img class="thumb" alt="Depth map of a street scene, from purple for distant sky to red for the nearest car" width="720" height="450" loading="lazy" decoding="async" src="assets/img/depth-estimation.webp">
+        <h3>Depth estimation</h3>
+        <p>Estimates scene depth from images with the MiDaS model, served through a FastAPI backend.</p>
+        <ul class="stack" aria-label="Tech stack"><li>MiDaS</li><li>FastAPI</li><li>Python</li><li>Hugging Face</li><li>Jupyter Lab</li></ul>
+        <span class="links" data-key="depth"></span>
+      </article>
+      <article class="proj small">
+        <img class="thumb" alt="Driver yawning at the wheel, with a circle around the face and a warning triangle" width="720" height="450" loading="lazy" decoding="async" src="assets/img/drowsiness-detection.webp">
+        <h3>Drowsiness detection</h3>
+        <p>A deep learning algorithm that analyses driver drowsiness.</p>
+        <ul class="stack" aria-label="Tech stack"><li>Deep learning</li><li>Python</li></ul>
+        <span class="links" data-key="drowsy"></span>
+      </article>
+      <article class="proj small">
+        <img class="thumb" alt="Illustration of two faces with detection boxes and landmark points, titled AI Face Detection" width="720" height="450" loading="lazy" decoding="async" src="assets/img/face-detection.webp">
+        <h3>Face detection</h3>
+        <p>A face detection system built in notebooks with OpenCV.</p>
+        <ul class="stack" aria-label="Tech stack"><li>Python</li><li>OpenCV</li><li>Jupyter</li></ul>
+        <span class="links" data-key="face"></span>
+      </article>
+      <article class="proj small">
+        <img class="thumb" alt="Network graph of coloured nodes joined by many thin lines" width="720" height="450" loading="lazy" decoding="async" src="assets/img/sorting-visualiser.webp">
+        <h3>Shortest path finder and sorting visualiser</h3>
+        <p>Animates Dijkstra’s algorithm and six sorts (bubble, selection, insertion, merge, quick, heap) with colour-coded steps, speed and size controls, and time and space complexity for each.</p>
+        <ul class="stack" aria-label="Tech stack"><li>HTML</li><li>SCSS</li></ul>
+        <span class="links" data-key="shortest"></span>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <span class="eyebrow">03</span>
+    <h2 id="skills-h">Skills and education</h2>
+    <dl class="skills">
+      <dt>AI and ML</dt><dd>GenAI, LangChain, LangGraph, LLMs, RAG, deep learning, neural networks, NumPy, Pandas</dd>
+      <dt>Backend</dt><dd>FastAPI, Django, Django REST Framework, PostgreSQL, REST APIs, JWT authentication</dd>
+      <dt>Languages</dt><dd>Python, C++, object-oriented programming</dd>
+      <dt>Tools</dt><dd>GitHub, VS Code, Jupyter Notebook, Hugging Face</dd>
+      <dt>Education</dt><dd>B.Tech in Computer Science and Engineering, Chandigarh University, 2021 to 2025 (CGPA 7.72)</dd>
+    </dl>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <span class="eyebrow">04</span>
+    <h2 id="contact-h">Let’s talk</h2>
+    <p>I’m open to conversations about agentic AI, RAG and backend work. Email is the quickest way to reach me.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:devanshaeron9@gmail.com">devanshaeron9@gmail.com</a>
+      <button class="btn" id="copy-email" type="button" data-copy="devanshaeron9@gmail.com">Copy email</button>
+      <a class="btn" href="tel:+919650396863">+91 96503 96863</a>
+    </div>
+  </section>
+
+  <footer>Devansh Gupta, Bangalore, India</footer>
+</div>
+
+
+<button class="chat-fab" id="chat-open" type="button" aria-haspopup="dialog" aria-controls="chat-panel" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Ask about my work</button>
+<div class="chat" id="chat-panel" role="dialog" aria-labelledby="chat-title" tabindex="-1" inert>
+  <header class="chat-head">
+    <div>
+      <h2 id="chat-title">Ask about Devansh’s work</h2>
+      <p>An AI assistant, so answers can be wrong. Email me for anything important.</p>
+    </div>
+    <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+  </header>
+  <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text"></div>
+  <div class="chat-chips" id="chat-chips">
+    <button class="chip" type="button">What has Devansh built with LangGraph?</button>
+    <button class="chip" type="button">How does the ticket resolution agent work?</button>
+    <button class="chip" type="button">Which backend stack does he use?</button>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Ask a question" aria-label="Your question" enterkeyhint="send" autocomplete="off"></textarea>
+    <button class="chat-send" id="chat-send" type="submit">Send</button>
+  </form>
+</div>
+
+<script src="js/config.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/chat.js" defer></script>
+</body>
+</html>
