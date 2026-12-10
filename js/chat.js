@@ -7,6 +7,16 @@
       form = $("chat-form"), input = $("chat-input"), send = $("chat-send"), chips = $("chat-chips");
   if (!fab || !panel) return;
 
+  var warmup = Promise.resolve();
+  if (cfg.apiUrl) {
+    var healthUrl = cfg.apiUrl.replace(/\/api\/chat\/?$/, "/health");
+    warmup = fetch(healthUrl, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    }).catch(function (err) {
+      console.warn("Chat backend warm-up failed:", err);
+    });
+  }
+
   var history = [], busy = false, controller = null, lastQuestion = "";
   var finePointer = matchMedia("(pointer: fine)").matches;
 
@@ -72,6 +82,22 @@
     send.setAttribute("aria-label", on ? "Stop the reply" : "Send message");
   }
 
+  function waitForWarmup(signal) {
+    return new Promise(function (resolve, reject) {
+      if (signal.aborted) return reject(new DOMException("Aborted", "AbortError"));
+      function onAbort() {
+        signal.removeEventListener("abort", onAbort);
+        reject(new DOMException("Aborted", "AbortError"));
+      }
+      signal.addEventListener("abort", onAbort, { once: true });
+      warmup.then(function () {
+        signal.removeEventListener("abort", onAbort);
+        if (signal.aborted) return reject(new DOMException("Aborted", "AbortError"));
+        resolve();
+      });
+    });
+  }
+
   // Demo mode: no backend yet, so stream a canned reply to exercise the UI.
   function demo(bubble, signal) {
     var text = "This is demo mode: the chat backend isn’t connected yet. Set apiUrl in js/config.js once your API is running (see backend/README.md).";
@@ -88,11 +114,13 @@
 
   // Real mode. Accepts a streamed text/plain body, or one JSON object { reply, sources? }.
   function remote(question, bubble, signal) {
-    return fetch(cfg.apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: question, history: history.slice(-10), session_id: sessionId }),
-      signal: signal
+    return waitForWarmup(signal).then(function () {
+      return fetch(cfg.apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question, history: history.slice(-10), session_id: sessionId }),
+        signal: signal
+      });
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       if ((res.headers.get("content-type") || "").indexOf("application/json") > -1) {

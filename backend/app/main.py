@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
-from .agent import stream_reply
+from .agent import get_conversation_chain, stream_reply
 from .schemas import ChatRequest
 
 load_dotenv()
@@ -24,6 +24,7 @@ app.add_middleware(
 
 @app.get("/health")
 def health() -> dict:
+    get_conversation_chain()
     return {"status": "ok"}
 
 

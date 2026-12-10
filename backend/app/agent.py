@@ -45,6 +45,13 @@ def _create_conversation_chain() -> RunnableWithMessageHistory:
     )
 
 
+def get_conversation_chain() -> RunnableWithMessageHistory:
+    global _conversation_chain
+    if _conversation_chain is None:
+        _conversation_chain = _create_conversation_chain()
+    return _conversation_chain
+
+
 def _hydrate_history(session_id: str, history: Sequence[ChatMessage]) -> None:
     session_history = get_session_history(session_id)
     if session_history.messages:
@@ -62,14 +69,12 @@ def stream_reply(
     history: Sequence[ChatMessage],
     session_id: str | None,
 ) -> Iterator[str]:
-    global _conversation_chain
-    if _conversation_chain is None:
-        _conversation_chain = _create_conversation_chain()
+    conversation_chain = get_conversation_chain()
 
     active_session_id = session_id or str(uuid4())
     _hydrate_history(active_session_id, history)
 
-    chunks = _conversation_chain.stream(
+    chunks = conversation_chain.stream(
         {"input": message, "question": message},
         config={"configurable": {"session_id": active_session_id}},
     )

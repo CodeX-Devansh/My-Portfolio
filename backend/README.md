@@ -61,6 +61,10 @@ Response, either:
 `history` is the last 10 messages, sent so a stateless chain can follow the conversation. With LangGraph you can
 ignore it and use `session_id` as the thread id instead.
 
+`GET /health` initializes the conversation chain and loads the FAISS index on its first request. The portfolio
+requests this endpoint when the chat widget loads, and an external health monitor can also keep the service warm.
+It does not make the first Cohere embedding or chat-generation request; those can still add latency to the first chat.
+
 ## Before you make it public
 
 - Rate-limit by IP or session, and cap tokens per request and spend per day.
